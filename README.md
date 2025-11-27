@@ -54,7 +54,7 @@ This project requires an API key from OpenWeatherMap.
 3.  Add your API key to the `.env` file in the following format:
 
     ```
-    API_KEY=your_api_key
+    API_KEY=YOUR_API_KEY
     ```
 
 ### 4. Run the Application
