@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather.io</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      background: linear-gradient(135deg, #1e3c72, #2a5298, #5f72bd, #9b23ea);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    
+    header {
+      width: 100%;
+      max-width: 1150px;
+      padding: 18px 28px;
+      margin-top: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(2, 8, 23, 0.45);
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #77A7FF, #5C6BFF);
+      box-shadow: 0 6px 18px rgba(92,107,255,0.25);
+      font-weight: 800;
+      font-size: 20px;
+      color: white;
+    }
+
+    .title h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .title p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      color: #d8e6ff;
+    }
+
+    
+    .container {
+      width: 100%;
+      max-width: 750px;
+      margin-top: 80px;
+      padding: 2rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .weather-icon {
+      width: 120px;
+      margin-bottom: 1.2rem;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.4));
+    }
+
+    .container h2 {
+      font-size: 2.2rem;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+
+    .container p {
+      font-size: 1rem;
+      color: #e3eeff;
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+
+    
+    .search-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 30px;
+      padding: 0.5rem 1rem;
+      width: 90%;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      flex: 1;
+      font-size: 1rem;
+      padding: 0.5rem;
+    }
+
+    .search-box button {
+      background: #fff;
+      color: #333;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .search-box button:hover {
+      background: #e0e0e0;
+    }
+
+    
+    .weather-stats {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1rem 1.5rem;
+      border-radius: 15px;
+      min-width: 120px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    .stat h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat p {
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    
+    footer {
+      margin-top: auto;
+      padding: 1rem 0;
+      text-align: center;
+      opacity: 0.8;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin-top: 60px;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🌥️</div>
+    <div class="title">
+      <h1>Weather.io</h1>
+    </div>
+  </header>
+  <form action="/" method="post">
+    <main class="container">
+      
+      
+      <h2>Real-Time Weather Updates</h2><br>
+      
+      <div class="search-box">
+        <input type="text" id="cityName" name="cityName" placeholder="Enter City..." class="form-control">
+        <input type="text" id="stateName" name="stateName" value="PB" class="form-control">
+        <input type="text" id="countryName" name="countryName" value="PK" class="form-control">
+        <button>Search</button>
+      </div>
+      {% if data %}
+      <img src="https://openweathermap.org/img/wn/{{data.icon}}@2x.png" alt="Icon">
+      <div class="weather-stats">
+        <div class="stat">
+          <h3>{{ data.main }}</h3>
+          <p>Description</p>
+        </div>
+        <div class="stat">
+          <h3>{{ data.temp }}°C</h3>
+          <p>Temperature</p>
+        </div>
+        <div class="stat">
+          <h3>{{ data.feels_like }}°C</h3>
+          <p>Feels Like</p>
+        </div>
+        <div class="stat">
+          <h3>{{ data.humidity }}%</h3>
+          <p>Humidity</p>
+        </div>
+      </div>
+      {%endif %}
+    </main>
+  </form>
+  <footer>
+    Weather.io
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
